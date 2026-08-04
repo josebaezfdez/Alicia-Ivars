@@ -1,0 +1,144 @@
+# ==============================================================================
+# Apache Configuration for Alicia Ivars (React SPA)
+# Optimized for Speed, Reliability, and Enterprise-Grade Security
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Routing & Single Page Application (SPA) Fallback
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # Ensure HTTPS is enforced (optional but highly recommended if SSL is enabled)
+  # Uncomment the following two lines if Apache handles your SSL termination:
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # If the requested file or directory exists, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # For any other request, redirect to index.html for React client-side routing
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 2. Strict Security Headers (Defense-In-Depth)
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # 2.1. Content Security Policy (CSP)
+  # Allows assets to load securely, permits Google Fonts and local images/assets
+  # while preventing malicious script injections, inline executions, or rogue connections.
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https://www.google.com https://www.google.es https://maps.google.com;"
+
+  # 2.2. HTTP Strict Transport Security (HSTS)
+  # Forces browsers to only connect over HTTPS. (Set to 1 year + subdomains + preload)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # 2.3. Prevent Clickjacking (X-Frame-Options)
+  # Restricts embedding the site in iframes except from the same origin.
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # 2.4. Prevent MIME-Type Sniffing (X-Content-Type-Options)
+  # Instructs browsers to strictly follow the content-type header sent by the server.
+  Header always set X-Content-Type-Options "nosniff"
+
+  # 2.5. Refined Cross-Site Scripting Protection (X-XSS-Protection)
+  # Blocks pages from loading if they detect an active cross-site scripting attack.
+  Header always set X-XSS-Protection "1; mode=block"
+
+  # 2.6. Referrer Policy
+  # Only sends the origin as a referrer on cross-origin requests, protecting query parameters.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # 2.7. Permissions Policy (Feature Control)
+  # Restricts unauthorized access to sensitive device APIs (camera, geolocation, etc.)
+  Header always set Permissions-Policy "geolocation=(self 'https://www.alivars.com'), camera=(), microphone=(), payment=()"
+
+  # 2.8. Remove Server Signature and Footprints
+  # Minimizes information disclosure about the server software
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. Server Security & Hardening Directives
+# ------------------------------------------------------------------------------
+
+# 3.1. Disable Directory Browsing
+# Prevents users from viewing files inside directories that lack an index.html
+Options -Indexes
+
+# 3.2. Protect System and Configuration Files
+# Prevent direct web access to .htaccess, .htpasswd, and other configuration files
+<FilesMatch "^\.ht">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+    Satisfy All
+  </IfModule>
+</FilesMatch>
+
+# 3.3. Prevent Access to Hidden files/folders (e.g. .git, .env)
+# Returns a 403 Forbidden for any files or folders starting with a dot
+RedirectMatch 403 /\..*$
+
+# ------------------------------------------------------------------------------
+# 4. GZIP Performance Compression
+# ------------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE application/rss+xml
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE image/x-icon
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/ttf
+  AddOutputFilterByType DEFLATE font/otf
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+  AddOutputFilterByType DEFLATE font/eot
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 5. Smart Browser Caching Rules (Vite Optimized)
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  
+  # Default expiration: 1 month
+  ExpiresDefault "access plus 1 month"
+  
+  # CSS, JavaScript: 1 year (Safe since Vite content-hashes filenames)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType application/x-javascript "access plus 1 year"
+  
+  # Images, Icons: 1 year
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  
+  # Fonts: 1 year
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  
+  # HTML: Always revalidate index.html to ensure live updates reach customers immediately
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

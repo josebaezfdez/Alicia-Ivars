@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-sans: "Source Serif 4", serif;
+  --font-serif: "Oswald", sans-serif;
+
+  /* Blanco roto (Broken White) background overrides */
+  --color-slate-50: #FAF9F6;
+  --color-slate-100: #F4F2EC;
+  --color-slate-150: #ECE9DF;
+  --color-white: #FCFCFA;
+
+  /* Gris Carbón (Charcoal Grey) for Typography & Containers */
+  --color-slate-950: #1C1D1E;
+  --color-slate-900: #242526;
+  --color-slate-800: #333537;
+  --color-slate-700: #46484B;
+  --color-slate-600: #5C5E62;
+  --color-slate-500: #74777C;
+  --color-slate-400: #9B9EA4;
+  --color-slate-300: #C4C7CC;
+  --color-slate-200: #DCDFE3;
+
+  /* Naranja Acento (Orange Accent) palette replacing the old gold/amber */
+  --color-amber-50: #FFF7ED;
+  --color-amber-100: #FFEDD5;
+  --color-amber-200: #FED7AA;
+  --color-amber-300: #FDBA74;
+  --color-amber-400: #FB923C;
+  --color-amber-500: #F97316;
+  --color-amber-600: #EA580C;
+  --color-amber-700: #C2410C;
+  --color-amber-800: #9A3412;
+  --color-amber-900: #7C2D12;
+  
+  --color-gold: #EA580C;
+  --color-gold-hover: #C2410C;
+  --color-gold-light: #FFF7ED;
+  --color-gold-border: #FFEDD5;
+}

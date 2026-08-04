@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Host
+Host: https://www.alivars.com
+
+# Sitemap
+Sitemap: https://www.alivars.com/sitemap.xml

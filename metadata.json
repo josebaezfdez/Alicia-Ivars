@@ -1,0 +1,6 @@
+{
+  "name": "Alicia Ivars Correduría",
+  "description": "Correduría de Seguros en Els Poblets y La Marina Alta. Asesoramiento de seguros independiente para particulares y empresas, y alquiler de coches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
